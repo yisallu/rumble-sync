@@ -1,8 +1,8 @@
 {
   "name": "rumble-sync",
   "private": true,
-  "version": "0.1.0",
-  "description": "Windows screen motion to Xbox controller rumble synchronizer",
+  "version": "0.2.0",
+  "description": "Windows/Linux screen motion to Xbox controller rumble synchronizer",
   "author": "yisal",
   "type": "module",
   "main": "electron/main.cjs",
@@ -10,9 +10,13 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
     "test": "vitest run",
-    "desktop:dev": "concurrently -k \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 && electron .\"",
-    "desktop:pack": "npm run build && electron-builder --dir --win",
-    "desktop:build": "npm run build && electron-builder --win portable"
+    "postinstall": "node scripts/build-linux-ff.cjs",
+    "desktop:dev": "concurrently -k \"vite --host 127.0.0.1 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 && node scripts/run-electron.cjs\"",
+    "desktop:pack": "npm run build && electron-builder --dir",
+    "desktop:pack:win": "npm run build && electron-builder --dir --win",
+    "desktop:pack:linux": "npm run build && RUMBLE_FF_REQUIRED=1 node scripts/build-linux-ff.cjs && electron-builder --dir --linux",
+    "desktop:build": "npm run build && electron-builder --win portable",
+    "desktop:build:linux": "npm run build && RUMBLE_FF_REQUIRED=1 node scripts/build-linux-ff.cjs && electron-builder --linux AppImage"
   },
   "dependencies": {
     "koffi": "^3.1.1",
@@ -42,7 +46,14 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "assets/**/*",
       "package.json"
+    ],
+    "asarUnpack": [
+      "electron/linux-ff",
+      "electron/linux-ff.c",
+      "**/node_modules/koffi/**",
+      "**/*.node"
     ],
     "win": {
       "target": [
@@ -54,6 +65,26 @@
         }
       ],
       "artifactName": "Rumble-Sync-${version}-portable.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "assets/rumble-sync.png",
+      "executableName": "rumble-sync",
+      "artifactName": "Rumble-Sync-${version}-linux.${ext}",
+      "extraResources": [
+        {
+          "from": "electron/linux-ff",
+          "to": "linux-ff"
+        }
+      ]
     }
   }
 }

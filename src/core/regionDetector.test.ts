@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { VideoRegionDetector, type NormalizedRect } from "./videoRegionDetector";
+import { RegionDetector } from "./regionDetector";
+import type { NormalizedRect } from "./types";
 
 const WIDTH = 160;
 const HEIGHT = 90;
@@ -30,7 +31,7 @@ function frame(index: number, region?: NormalizedRect, transient?: NormalizedRec
 }
 
 function detect(region?: NormalizedRect, transientFrames = 0) {
-  const detector = new VideoRegionDetector(WIDTH, HEIGHT);
+  const detector = new RegionDetector(WIDTH, HEIGHT);
   let detected = null;
   for (let index = 0; index < 36; index += 1) {
     const transient = index < transientFrames
@@ -42,7 +43,7 @@ function detect(region?: NormalizedRect, transientFrames = 0) {
   return detected;
 }
 
-describe("VideoRegionDetector", () => {
+describe("RegionDetector", () => {
   it("does not identify a static desktop as a player", () => {
     expect(detect()).toBeNull();
   });
@@ -70,7 +71,7 @@ describe("VideoRegionDetector", () => {
   });
 
   it("drops the player signal after the video disappears", () => {
-    const detector = new VideoRegionDetector(WIDTH, HEIGHT);
+    const detector = new RegionDetector(WIDTH, HEIGHT);
     const region = { x: 0.16, y: 0.18, width: 0.68, height: 0.38 };
     let detected = false;
     for (let index = 0; index < 28; index += 1) {

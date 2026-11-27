@@ -1,0 +1,56 @@
+I: Bus=0003 Vendor=046d Product=c548 Version=0111
+N: Name="Logitech USB Receiver Mouse"
+P: Phys=usb-0000:02:00.0-8/input1
+S: Sysfs=/devices/pci0000:00/usb1/1-8/input/input8
+U: Uniq=
+H: Handlers=event7 mouse0
+B: PROP=0
+B: EV=17
+B: KEY=ffff0000 0 0 0 0
+B: REL=1943
+B: MSC=10
+
+I: Bus=0003 Vendor=0001 Product=0001 Version=0001
+N: Name="LinuxXbox Virtual Pointer"
+P: Phys=py-evdev-uinput
+S: Sysfs=/devices/virtual/input/input30
+U: Uniq=
+H: Handlers=sysrq kbd event19 mouse3
+B: PROP=0
+B: EV=200007
+B: KEY=1f0000 0 40000000 20001000000 112c444e216800a
+B: REL=143
+B: FF=0
+
+I: Bus=0005 Vendor=045e Product=028e Version=1130
+N: Name="Xbox Wireless Controller"
+P: Phys=30:05:05:a8:4c:91
+S: Sysfs=/devices/virtual/misc/uhid/0005:045E:0B20.0009/input/input32
+U: Uniq=ec:83:50:8b:b0:e6
+H: Handlers=event20 js0
+B: PROP=0
+B: EV=20001b
+B: KEY=7cdb000000000000 0 0 0 0
+B: ABS=20003003f
+B: MSC=10
+B: FF=107030000 0
+
+I: Bus=0005 Vendor=045e Product=028e Version=1130
+N: Name="Xbox Wireless Controller Consumer Control"
+P: Phys=30:05:05:a8:4c:91
+S: Sysfs=/devices/virtual/misc/uhid/0005:045E:0B20.0009/input/input33
+U: Uniq=ec:83:50:8b:b0:e6
+H: Handlers=event21
+B: PROP=0
+B: EV=3
+B: KEY=100000000000000 0 0 0 0 0 0 0 0 0
+
+I: Bus=0005 Vendor=045e Product=028e Version=1130
+N: Name="Xbox Wireless Controller Keyboard"
+P: Phys=30:05:05:a8:4c:91
+S: Sysfs=/devices/virtual/misc/uhid/0005:045E:0B20.0009/input/input34
+U: Uniq=ec:83:50:8b:b0:e6
+H: Handlers=kbd event22
+B: PROP=0
+B: EV=3
+B: KEY=168001000000 10000002

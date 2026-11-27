@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 type RangeControlProps = {
   label: string;
   value: number;
@@ -30,7 +32,7 @@ export function RangeControl({
         max={max}
         step={step}
         value={value}
-        style={{ "--range-progress": `${progress}%` } as React.CSSProperties}
+        style={{ "--range-progress": `${progress}%` } as CSSProperties}
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </label>

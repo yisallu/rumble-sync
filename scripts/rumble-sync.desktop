@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rumble Sync
+Name[zh_CN]=Rumble Sync
+GenericName=Controller rumble sync
+GenericName[zh_CN]=手柄震动同步
+Comment=Map video motion to Xbox controller rumble
+Comment[zh_CN]=将视频画面的运动节奏映射为 Xbox 手柄震动
+Exec=rumble-sync
+TryExec=rumble-sync
+Icon=rumble-sync
+Path=/mnt/volume-1_2t/rumble-sync
+Terminal=false
+StartupNotify=true
+StartupWMClass=rumble-sync
+Categories=Utility;
+Keywords=rumble;xbox;gamepad;haptics;震动;手柄;同步;xbox;
+SingleMainWindow=true
